@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room: Operación Unicornio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        h1 { color: #38bdf8; }
+        h2 { color: #a78bfa; margin-bottom: 15px; }
+        p { line-height: 1.6; font-size: 17px; color: #cbd5e1; }
+        .timer {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ef4444;
+            background: #fee2e2;
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 2px solid #ef4444;
+        }
+        .hidden { display: none; }
+        .btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.1s;
+            width: 85%;
+        }
+        .btn:hover { background-color: #2563eb; transform: scale(1.02); }
+        .btn:active { transform: scale(0.98); }
+        input[type="text"] {
+            padding: 15px;
+            width: 60%;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            font-size: 20px;
+            margin-top: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+        .error { color: #f87171; margin-top: 15px; font-weight: bold; height: 20px; }
+        .success-text { color: #34d399; font-weight: bold; margin-bottom: 20px; font-size: 18px; }
+        .quote { font-style: italic; color: #94a3b8; border-left: 4px solid #38bdf8; padding-left: 10px; text-align: left; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="timerDisplay" class="timer hidden">15:00</div>
+
+    <div id="intro">
+        <h1>🚀 Operación Unicornio</h1>
+        <p>¡Atención equipo emprendedor! Han quedado atrapados en el simulador virtual de la incubadora de negocios. Afuera, en la sala de juntas, los inversionistas de <em>Venture Capital</em> más importantes del país están esperando para inyectar capital a su proyecto[cite: 61, 92].</p>
+        <p>Tienen <strong>15 minutos</strong> para escapar. Deberán desbloquear tres puertas de seguridad demostrando su dominio sobre el ecosistema emprendedor.</p>
+        <button class="btn" onclick="startGame()" style="margin-top: 20px; background-color: #10b981;">INICIAR ESCAPE ROOM</button>
+    </div>
+
+    <div id="sala1" class="hidden">
+        <h2>🚪 SALA 1: La Ruta Emprendedora</h2>
+        <div class="quote">"Los grandes ecosistemas no se forman de un día para otro[cite: 61]. Para generar valor real, debes interactuar con tu cliente y obtener conocimiento validado mediante tres pasos fundamentales[cite: 34, 58]."</div>
+        <p>Selecciona el orden correcto del ciclo metodológico (<em>Lean Startup</em>) para probar tu Producto Mínimo Viable (PMV):</p>
+        <button class="btn" onclick="checkSala1('A')">Aprender ➔ Construir ➔ Medir</button>
+        <button class="btn" onclick="checkSala1('B')">Construir ➔ Medir ➔ Aprender</button>
+        <button class="btn" onclick="checkSala1('C')">Medir ➔ Aprender ➔ Construir</button>
+        <div id="error1" class="error"></div>
+    </div>
+
+    <div id="sala2" class="hidden">
+        <div class="success-text">🔓 ¡Candado 1 abierto! Tienen el PMV listo[cite: 55, 56, 57]. Avancen a la sala de valoración.</div>
+        <h2>🚪 SALA 2: La Bóveda de Valoración</h2>
+        <div class="quote">"No confundan ingresos con ganancias[cite: 106]. Si quieren sobrevivir, recuerden esta premisa de oro: a menor costo de este indicador, mayor rentabilidad del negocio[cite: 108]."</div>
+        <p>Escribe las iniciales de la métrica secreta que refleja las acciones (publicidad, demos, regalos) para conseguir que los usuarios compren:</p>
+        <input type="text" id="inputCAC" maxlength="3" placeholder="_ _ _" autocomplete="off">
+        <br>
+        <button class="btn" onclick="checkSala2()" style="margin-top: 20px;">Desbloquear Bóveda</button>
+        <div id="error2" class="error"></div>
+    </div>
+
+    <div id="sala3" class="hidden">
+        <div class="success-text">🔓 ¡Código aceptado! La bóveda reconoce su viabilidad[cite: 107, 108]. Corran al último obstáculo.</div>
+        <h2>🚪 SALA 3: El Muro Burocrático</h2>
+        <div class="quote">"El reloj avanza. No tienen tiempo para trámites largos tradicionales, necesitan una figura legal moderna diseñada para micro y pequeñas empresas que proteja su patrimonio[cite: 192, 194]."</div>
+        <p>Pulsa la sociedad que puedes constituir de forma 100% en línea, de manera gratuita, en 24 horas y con un capital desde $1.00[cite: 192, 195]:</p>
+        <button class="btn" onclick="checkSala3('SA')">Sociedad Anónima (S.A.)</button>
+        <button class="btn" onclick="checkSala3('SC')">Sociedad Colectiva (S.C.)</button>
+        <button class="btn" onclick="checkSala3('SAS')">Sociedad por Acciones Simplificadas (SAS)</button>
+        <div id="error3" class="error"></div>
+    </div>
+
+    <div id="final" class="hidden">
+        <h1 style="color: #34d399;">🎉 ¡Misión Cumplida!</h1>
+        <p>Han escapado del simulador con su empresa legalmente constituida[cite: 192], su valoración lista y su modelo de negocio validado.</p>
+        <p><strong>¡Los inversionistas los están esperando!</strong></p>
+        <p id="timeRemaining" style="color: #fcd34d; font-size: 22px; font-weight: bold; margin-top: 30px;"></p>
+    </div>
+
+    <div id="gameover" class="hidden">
+        <h1 style="color: #ef4444;">⏳ Tiempo Agotado</h1>
+        <p>Los inversionistas han tomado su vuelo a Silicon Valley. La oportunidad se ha esfumado.</p>
+        <button class="btn" onclick="location.reload()" style="margin-top: 20px; background-color: #64748b;">Intentar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 900; // 15 minutos en segundos
+    let timerInterval;
+
+    function startGame() {
+        document.getElementById('intro').classList.add('hidden');
+        document.getElementById('sala1').classList.remove('hidden');
+        document.getElementById('timerDisplay').classList.remove('hidden');
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                showGameOver();
+            }
+        }, 1000);
+    }
+
+    function checkSala1(answer) {
+        if (answer === 'B') {
+            document.getElementById('sala1').classList.add('hidden');
+            document.getElementById('sala2').classList.remove('hidden');
+        } else {
+            document.getElementById('error1').innerText = "❌ Secuencia incorrecta. Recuerden la metodología Lean Startup.";
+            setTimeout(() => document.getElementById('error1').innerText = "", 3000);
+        }
+    }
+
+    function checkSala2() {
+        let answer = document.getElementById('inputCAC').value.trim().toUpperCase();
+        if (answer === 'CAC') {
+            document.getElementById('sala2').classList.add('hidden');
+            document.getElementById('sala3').classList.remove('hidden');
+        } else {
+            document.getElementById('error2').innerText = "❌ Métrica incorrecta. Piensen en el costo de adquirir al cliente.";
+            setTimeout(() => document.getElementById('error2').innerText = "", 3000);
+        }
+    }
+
+    function checkSala3(answer) {
+        if (answer === 'SAS') {
+            clearInterval(timerInterval);
+            document.getElementById('sala3').classList.add('hidden');
+            document.getElementById('timerDisplay').classList.add('hidden');
+            document.getElementById('final').classList.remove('hidden');
+            
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('timeRemaining').innerText = `⏱️ Sobrevivieron con ${minutes}:${seconds < 10 ? '0' : ''}${seconds} en el reloj.`;
+        } else {
+            document.getElementById('error3').innerText = "❌ Figura legal incorrecta. Busquen la más ágil para micro y pequeñas empresas.";
+            setTimeout(() => document.getElementById('error3').innerText = "", 3000);
+        }
+    }
+
+    function showGameOver() {
+        document.getElementById('sala1').classList.add('hidden');
+        document.getElementById('sala2').classList.add('hidden');
+        document.getElementById('sala3').classList.add('hidden');
+        document.getElementById('timerDisplay').classList.add('hidden');
+        document.getElementById('gameover').classList.remove('hidden');
+    }
+    
+    // Permitir "Enter" en el input de la sala 2
+    document.getElementById("inputCAC").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            checkSala2();
+        }
+    });
+</script>
+
+</body>
+</html>
